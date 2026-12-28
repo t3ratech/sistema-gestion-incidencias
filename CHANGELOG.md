@@ -16,6 +16,10 @@ y este proyecto se adhiere a [Semantic Versioning (SemVer 2.0.0)](https://semver
   - Versión elevada a `1.0.0` en `package.json` y `CHANGELOG.md`.
   - Datos de la API verificados sobreviviendo a reinicio/redeploy del servicio en Railway.
 
+### Corregido
+
+- `railway.json`: sustituida la clave `volumes` de nivel superior (no admitida por el esquema oficial de Railway) por `deploy.requiredMountPath: "/data"`, que obliga a Railway a montar un **Railway Volume** en `/data`.
+
 ---
 
 ## [1.0.0] - 2026-12-28
@@ -23,7 +27,7 @@ y este proyecto se adhiere a [Semantic Versioning (SemVer 2.0.0)](https://semver
 ### Agregado
 
 - **Despliegue en Railway con Volumen Persistente (T-15, RF-12):**
-  - `railway.json` con detección nativa de Node.js 24 + `pnpm`, healthcheck en `/health` y **Railway Volume** montado en `/data` (`STORAGE_DIR=/data/storage`).
+  - `railway.json` con detección nativa de Node.js 24 + `pnpm`, healthcheck en `/health` y exigencia de **Railway Volume** en `/data` mediante `deploy.requiredMountPath` (`STORAGE_DIR=/data/storage`).
   - Despliegue automático desde la rama `main` con persistencia real de archivos JSON.
   - Versión elevada a `1.0.0` en `package.json` y `CHANGELOG.md`.
   - Verificado que los datos creados por API sobreviven a un reinicio/redeploy del servicio en Railway.

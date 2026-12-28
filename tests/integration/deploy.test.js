@@ -11,15 +11,17 @@ describe("Despliegue en Railway con Volumen Persistente (T-15, RF-12)", () => {
     await assert.doesNotReject(access(RAILWAY_JSON));
   });
 
-  it("railway.json define un Railway Volume montado en /data", async () => {
+  it("railway.json exige un Railway Volume montado en /data", async () => {
     const contenido = JSON.parse(await readFile(RAILWAY_JSON, "utf8"));
-    assert.ok(contenido.volumes, "debe definir la sección `volumes`");
-    assert.ok(
-      Array.isArray(contenido.volumes) && contenido.volumes.length > 0,
-      "debe definir al menos un volumen",
+    assert.equal(
+      contenido.deploy.requiredMountPath,
+      "/data",
+      "el despliegue debe exigir un volumen montado en /data (deploy.requiredMountPath)",
     );
-    const volumen = contenido.volumes[0];
-    assert.equal(volumen.mountPath, "/data", "el volumen debe montarse en /data");
+    assert.ok(
+      !("volumes" in contenido),
+      "el esquema oficial de railway.json no admite una clave `volumes` de nivel superior",
+    );
   });
 
   it("railway.json configura el healthcheck en /health", async () => {

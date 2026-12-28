@@ -121,7 +121,7 @@ El servicio está desplegado en **Railway** con detección nativa de Node.js 24 
 - **Runtime:** Node.js 24 + `pnpm` (detección nativa de Railway).
 - **Comando de arranque:** `pnpm start`.
 - **Healthcheck:** `GET /health`.
-- **Volumen persistente:** un **Railway Volume** llamado `storage` montado en `/data`, con la variable de entorno `STORAGE_DIR=/data/storage` para que los archivos JSON (`users.json`, `categories.json`, `incidents.json`, `history.json`) se guarden en el volumen y sobrevivan a reinicios y redeploys del servicio.
+- **Volumen persistente:** `railway.json` declara `deploy.requiredMountPath: "/data"`, de modo que Railway exige un **Railway Volume** montado en `/data` (crearlo y adjuntarlo en el dashboard, p. ej. volumen `storage` → `/data`). Junto con la variable de entorno `STORAGE_DIR=/data/storage`, los archivos JSON (`users.json`, `categories.json`, `incidents.json`, `history.json`) se guardan en el volumen y sobreviven a reinicios y redeploys del servicio.
 
 ### Persistencia
 
